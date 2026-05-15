@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Caste & Social Justice Quiz</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    margin:0;
+    padding:15px;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#eef2f3,#ffffff);
+    min-height:100vh;
+}
+
+.container{
+    width:100%;
+    max-width:850px;
+    margin:auto;
+    background:white;
+    border-radius:24px;
+    padding:22px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.12);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a5f;
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#555;
+    line-height:1.5;
+    margin-bottom:25px;
+    font-size:1rem;
+}
+
+#progress{
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#444;
+}
+
+/* Progress Bar */
+
+.progress-bar{
+    width:100%;
+    height:12px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:#1e3a5f;
+    transition:0.4s ease;
+}
+
+/* Question Card */
+
+.question{
+    font-size:1.4rem;
+    font-weight:bold;
+    margin-bottom:25px;
+    line-height:1.5;
+    animation:fadeIn 0.4s ease;
+}
+
+/* Options */
+
+.option{
+    background:#f5f5f5;
+    padding:18px;
+    margin:14px 0;
+    border-radius:18px;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:0.25s ease;
+    font-size:1rem;
+    font-weight:500;
+}
+
+.option:hover{
+    background:#e3efff;
+    transform:translateY(-2px);
+}
+
+.option:active{
+    transform:scale(0.97);
+}
+
+.selected{
+    background:#1e3a5f;
+    color:white;
+    border-color:#1e3a5f;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:#1e3a5f;
+    color:white;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+    transition:0.25s ease;
+    position:sticky;
+    bottom:10px;
+}
+
+button:hover{
+    background:#16314d;
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+/* Results */
+
+.hidden{
+    display:none;
+}
+
+#result-title{
+    text-align:center;
+    font-size:2rem;
+    font-weight:bold;
+    margin-bottom:10px;
+    animation:pop 0.5s ease;
+}
+
+#final-score{
+    text-align:center;
+    font-size:3rem;
+    font-weight:bold;
+    color:#1e3a5f;
+    margin-bottom:15px;
+}
+
+#message{
+    text-align:center;
+    color:#555;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+/* Review Cards */
+
+.review-card{
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:20px;
+    animation:slideUp 0.4s ease;
+}
+
+.correct{
+    background:#d4edda;
+    border:2px solid #28a745;
+}
+
+.wrong{
+    background:#f8d7da;
+    border:2px solid #dc3545;
+}
+
+.review-card h3{
+    margin-top:0;
+    line-height:1.5;
+}
+
+.review-status{
+    font-size:1.1rem;
+    font-weight:bold;
+}
+
+/* Animations */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(0.6);
+        opacity:0;
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Mobile Optimization */
+
+@media(max-width:600px){
+
+    body{
+        padding:10px;
+    }
+
+    .container{
+        padding:18px;
+        border-radius:20px;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    .question{
+        font-size:1.2rem;
+    }
+
+    .option{
+        padding:16px;
+        font-size:0.95rem;
+    }
+
+    button{
+        padding:16px;
+    }
+
+    #final-score{
+        font-size:2.5rem;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Caste & Social Justice Quiz</h1>
+
+    <p class="subtitle">
+        Test your knowledge about caste, equality, reservations, and social justice reforms.
+    </p>
+
+    <div id="quiz-section">
+
+        <div id="progress"></div>
+
+        <div class="question" id="question"></div>
+
+        <div id="options"></div>
+
+        <button id="nextBtn">Next Question</button>
+
+    </div>
+
+    <div id="result-section" class="hidden">
+
+        <div id="result-title"></div>
+
+        <div id="final-score"></div>
+
+        <div id="message"></div>
+
+        <div id="review-section"></div>
+
+        <div style="text-align:center">
+            <button onclick="restartQuiz()">
+                Restart Quiz
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+question:"Who described caste as a system of 'graded inequality'?",
+options:["Mahatma Gandhi","B.R. Ambedkar","Jyotirao Phule","Periyar"],
+answer:"B.R. Ambedkar"
+},
+
+{
+question:"Which article abolishes untouchability?",
+options:["Article 14","Article 21","Article 17","Article 46"],
+answer:"Article 17"
+},
+
+{
+question:"Who founded the Satyashodhak Samaj?",
+options:["Narayan Guru","Jyotirao Phule","Periyar","Ambedkar"],
+answer:"Jyotirao Phule"
+},
+
+{
+question:"What did the Mandal Commission recommend?",
+options:[
+"Ban caste system",
+"27% reservation for OBCs",
+"Separate constitution",
+"Free college education"
+],
+answer:"27% reservation for OBCs"
+},
+
+{
+question:"Which article promotes welfare of weaker sections?",
+options:["Article 46","Article 32","Article 19","Article 21"],
+answer:"Article 46"
+},
+
+{
+question:"According to Ambedkar, caste is a division of:",
+options:["Religion","Laborers","Politics","States"],
+answer:"Laborers"
+},
+
+{
+question:"The SC/ST Atrocities Act was enacted in:",
+options:["1975","1989","1995","2001"],
+answer:"1989"
+},
+
+{
+question:"Who gave the slogan 'One Caste, One Religion, One God for All'?",
+options:["Narayan Guru","Periyar","Phule","Gandhi"],
+answer:"Narayan Guru"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = "";
+let reviewAnswers = [];
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const progressEl = document.getElementById("progress");
+
+function loadQuestion(){
+
+    selectedAnswer = "";
+
+    const current = quizData[currentQuestion];
+
+    progressEl.innerText =
+    `Question ${currentQuestion + 1} of ${quizData.length}`;
+
+    questionEl.innerText = current.question;
+
+    optionsEl.innerHTML = "";
+
+    current.options.forEach(option => {
+
+        const div = document.createElement("div");
+
+        div.classList.add("option");
+
+        div.innerText = option;
+
+        div.onclick = () => {
+
+            document.querySelectorAll(".option")
+            .forEach(opt => opt.classList.remove("selected"));
+
+            div.classList.add("selected");
+
+            selectedAnswer = option;
+        };
+
+        optionsEl.appendChild(div);
+
+    });
+
+}
+
+document.getElementById("nextBtn")
+.addEventListener("click", () => {
+
+    if(selectedAnswer === ""){
+        alert("Please select an answer!");
+        return;
+    }
+
+    const correctAnswer =
+    quizData[currentQuestion].answer;
+
+    const isCorrect =
+    selectedAnswer === correctAnswer;
+
+    if(isCorrect){
+        score++;
+    }
+
+    reviewAnswers.push({
+        question:quizData[currentQuestion].question,
+        selected:selectedAnswer,
+        correct:correctAnswer,
+        isCorrect:isCorrect
+    });
+
+    currentQuestion++;
+
+    if(currentQuestion < quizData.length){
+
+        loadQuestion();
+
+    }else{
+
+        showResults();
+
+    }
+
+});
+
+function showResults(){
+
+    document.getElementById("quiz-section")
+    .classList.add("hidden");
+
+    document.getElementById("result-section")
+    .classList.remove("hidden");
+
+    let title = "";
+    let message = "";
+
+    if(score === quizData.length){
+
+        title = "🏆 Constitution Champion";
+
+        message =
+        "Perfect score! You have excellent understanding of caste and social justice.";
+
+    }else if(score >= 6){
+
+        title = "📘 Social Justice Scholar";
+
+        message =
+        "Great work! You know the topic very well.";
+
+    }else if(score >= 4){
+
+        title = "🌍 Equality Explorer";
+
+        message =
+        "Nice attempt! You understand many important concepts.";
+
+    }else{
+
+        title = "📚 Learning Reformer";
+
+        message =
+        "Keep learning and exploring social justice reforms!";
+    }
+
+    document.getElementById("result-title")
+    .innerText = title;
+
+    document.getElementById("final-score")
+    .innerText =
+    `${score} / ${quizData.length}`;
+
+    document.getElementById("message")
+    .innerText = message;
+
+    generateReview();
+
+}
+
+function generateReview(){
+
+    const reviewSection =
+    document.getElementById("review-section");
+
+    reviewSection.innerHTML =
+    "<h2>Quiz Review</h2>";
+
+    reviewAnswers.forEach((item,index) => {
+
+        const div = document.createElement("div");
+
+        div.classList.add("review-card");
+
+        if(item.isCorrect){
+            div.classList.add("correct");
+        }else{
+            div.classList.add("wrong");
+        }
+
+        div.innerHTML = `
+
+        <h3>
+        Q${index + 1}. ${item.question}
+        </h3>
+
+        <p>
+        <strong>Your Answer:</strong>
+        ${item.selected}
+        </p>
+
+        <p>
+        <strong>Correct Answer:</strong>
+        ${item.correct}
+        </p>
+
+        <p class="review-status">
+        ${item.isCorrect ? "✔ Correct" : "✘ Wrong"}
+        </p>
+
+        `;
+
+        reviewSection.appendChild(div);
+
+    });
+
+}
+
+function restartQuiz(){
+
+    currentQuestion = 0;
+    score = 0;
+    selectedAnswer = "";
+    reviewAnswers = [];
+
+    document.getElementById("quiz-section")
+    .classList.remove("hidden");
+
+    document.getElementById("result-section")
+    .classList.add("hidden");
+
+    loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
